@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Infographic Quy định 207-QĐ/TW</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family:'Times New Roman', Times, serif; background:#0d0303; }
+  .page { width:1320px; margin:0 auto; background:#1e0808; color:#f0e2c8; display:grid;
+    grid-template-rows: auto auto 1fr auto; }
+
+  /* HEADER */
+  .header { background:linear-gradient(135deg,#5a0e0e 0%,#2a0505 100%); color:#ffe8a3;
+    display:grid; grid-template-columns:70px 1fr auto; align-items:center; gap:14px;
+    padding:16px 22px; border-bottom:5px solid #d4a017; }
+  .hdr-emblem { width:60px; height:60px; border-radius:50%; background:#d4a017;
+    display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .hdr-title { font-size:22px; font-weight:700; letter-spacing:0.4px; color:#ffe8a3; }
+  .hdr-sub { font-size:12.5px; color:#e8c9a0; margin-top:5px; line-height:1.55; }
+  .hdr-pills { display:flex; flex-direction:column; gap:6px; }
+  .hdr-pill { background:rgba(212,160,23,0.15); border:1px solid #d4a017; color:#ffe8a3;
+    font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:14px; white-space:nowrap; }
+
+  .subheader { background:#2a0808; padding:9px 22px; font-size:12px; color:#d9b98a;
+    border-bottom:2px solid #d4a017; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;}
+  .subheader b { color:#ffe8a3; }
+
+  /* BODY 4 columns */
+  .body { display:grid; grid-template-columns: 320px 320px 320px 360px; align-items:start; gap:0; }
+  .col { padding:14px 12px; border-right:1px solid #3a1414; }
+  .col:last-child { border-right:none; }
+
+  /* Section header */
+  .sh { display:flex; align-items:center; gap:6px; background:#8b0000; color:#ffe8a3;
+    padding:7px 10px; border-radius:6px; margin:12px 0 8px; font-size:12.5px; font-weight:700;
+    border:1px solid #d4a017; }
+  .sh:first-child { margin-top:0; }
+  .sh-icon { font-size:14px; }
+  .sh-text { flex:1; }
+  .sh-art { font-size:10px; background:#d4a017; color:#3a0808; padding:2px 8px; border-radius:8px; font-weight:700; white-space:nowrap; }
+  .sh.dark { background:#3a1010; }
+
+  /* Lists */
+  .rl { display:flex; flex-direction:column; gap:7px; margin-bottom:10px; }
+  .ri { display:flex; gap:8px; background:#2a0d0d; border-left:3px solid #d4a017; padding:7px 9px;
+    border-radius:4px; font-size:11px; line-height:1.48; color:#f0e2c8; }
+  .ri-icon { font-size:13px; flex-shrink:0; color:#ffe8a3; font-weight:700; }
+  .ri sub-list, .ri .sub { margin-top:4px; padding-left:6px; border-left:2px solid #5a2020; }
+  .ri .sub-item { margin-top:3px; color:#e2cba0; }
+
+  /* Điều card - dùng cho mỗi Điều */
+  .dieu-card { background:#2a0d0d; border:1px solid #5a2020; border-left:4px solid #d4a017;
+    border-radius:5px; padding:8px 10px; margin-bottom:8px; }
+  .dieu-num { display:inline-block; background:#d4a017; color:#2a0505; font-weight:700;
+    font-size:10.5px; padding:2px 9px; border-radius:10px; margin-bottom:5px; }
+  .dieu-text { font-size:10.8px; line-height:1.48; color:#f0e2c8; }
+  .dieu-text .sub-item { display:block; margin-top:4px; padding-left:10px; position:relative; color:#e2cba0; }
+  .dieu-text .sub-item::before { content:'–'; position:absolute; left:0; color:#d4a017; }
+
+  /* Notes */
+  .note { background:#3a2508; border:1px solid #d4a017; color:#f5e0ae; font-size:10.8px;
+    padding:8px 9px; border-radius:5px; margin-bottom:10px; line-height:1.48; }
+  .note-r { background:#3a0d0d; border:1px solid #8b0000; color:#ffd0d0; font-size:10.8px;
+    padding:8px 9px; border-radius:5px; margin-bottom:10px; line-height:1.48; }
+
+  /* Grid piece */
+  .pg { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px; }
+  .pi { background:#2a0d0d; border:1px solid #5a2020; border-radius:5px; padding:6px 7px; font-size:10px; line-height:1.4; color:#f0e2c8; }
+  .pi-num { display:inline-block; background:#8b0000; color:#ffe8a3; font-size:9px; font-weight:700;
+    width:16px; height:16px; border-radius:50%; text-align:center; line-height:16px; margin-right:4px; }
+
+  .tr-list { display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .tr-item { display:flex; gap:7px; background:#2a0d0d; padding:7px 9px; border-radius:5px; font-size:10.6px; line-height:1.42; color:#f0e2c8; }
+  .tr-icon { flex-shrink:0; }
+
+  .signature-block { background:#2a0808; border:1px solid #d4a017; border-radius:6px; padding:10px; margin-top:8px; text-align:center; }
+  .signature-block .role { font-size:10.5px; color:#d9b98a; }
+  .signature-block .name { font-size:14px; font-weight:700; color:#ffe8a3; margin-top:4px; }
+
+  .footer { background:#2a0505; color:#d9b98a; font-size:11px; padding:9px 22px;
+    display:flex; justify-content:space-between; border-top:2px solid #d4a017; }
+  .footer strong { color:#ffe8a3; }
+
+  /* Zoomable */
+  .zoomable { cursor:zoom-in; position:relative; transition:outline 0.15s; }
+  .zoomable:hover { outline:2px dashed rgba(212,160,23,0.85); outline-offset:3px; }
+  .zoomable:hover::after {
+    content:'🔍 Click để phóng to'; position:absolute; top:3px; right:5px;
+    background:rgba(139,0,0,0.9); color:#ffe8a3; font-size:9.5px; font-weight:700;
+    font-family:'Times New Roman',serif; padding:2px 8px; border-radius:10px; pointer-events:none;
+    white-space:nowrap; z-index:10;
+  }
+  #zx-backdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9990; backdrop-filter:blur(3px); }
+  #zx-modal {
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    z-index:9995; background:#1e0808; color:#f0e2c8; border-radius:14px; border:1px solid #d4a017;
+    box-shadow:0 8px 48px rgba(0,0,0,0.6);
+    width:auto; max-width:min(96vw,1000px); max-height:90vh;
+    box-sizing:border-box; display:none; flex-direction:column;
+  }
+  @media(max-width:768px){
+    #zx-modal {
+      position:fixed !important; width:96vw !important; max-width:96vw !important;
+      max-height:88vh !important; border-radius:12px !important;
+      top:50% !important; left:50% !important; bottom:auto !important;
+      transform:translate(-50%,-50%) !important;
+    }
+  }
+  #zx-titlebar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px 10px; border-bottom:2px solid #5a2020; flex-shrink:0; }
+  #zx-title { font-family:'Times New Roman',serif; font-size:14px; font-weight:700; color:#ffe8a3; flex:1; margin-right:12px; }
+  #zx-close { cursor:pointer; width:28px; height:28px; border-radius:50%; background:#3a1010; color:#ffe8a3; border:none; font-size:15px; line-height:28px; text-align:center; flex-shrink:0; }
+  #zx-scroll { overflow:auto; -webkit-overflow-scrolling:touch; padding:16px; flex:1; min-width:0; }
+  #zx-inner { display:inline-block; min-width:100%; box-sizing:border-box; font-family:'Times New Roman',serif; }
+  @media(max-width:768px){ #zx-inner { min-width:unset; width:100%; display:block; } }
+  #zx-inner .ri, #zx-inner .pi, #zx-inner .tr-item, #zx-inner .note, #zx-inner .note-r, #zx-inner .dieu-text { font-size:13.5px; }
+  #zx-zoombar { display:flex; align-items:center; justify-content:center; gap:10px; padding:10px 16px; border-top:1px solid #5a2020; flex-shrink:0; background:#2a0808; }
+  .zxb { cursor:pointer; padding:4px 14px; border-radius:16px; border:1px solid #d4a017; background:#3a1010; font-family:'Times New Roman',serif; font-size:13px; color:#ffe8a3; font-weight:700; }
+  #zx-scale { font-family:'Times New Roman',serif; font-size:12px; color:#d9b98a; min-width:44px; text-align:center; }
+  #zx-hint { position:fixed; bottom:14px; left:50%; transform:translateX(-50%); background:rgba(139,0,0,0.9); color:#ffe8a3; font-family:'Times New Roman',serif; font-size:12px; padding:6px 16px; border-radius:20px; z-index:9989; pointer-events:none; transition:opacity 0.5s; white-space:nowrap; }
+  #zx-hint.hidden { opacity:0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="hdr-emblem">☭</div>
+    <div class="hdr-main">
+      <div class="hdr-title">QUY ĐỊNH SỐ 207-QĐ/TW</div>
+      <div class="hdr-sub">Về những điều đảng viên không được làm · Ban Chấp hành Trung ương ban hành ngày 26/7/2026 · Ký: Tổng Bí thư Tô Lâm · Thay thế Quy định số 37-QĐ/TW ngày 25/10/2021 (khoá XIII)</div>
+    </div>
+    <div class="hdr-pills">
+      <div class="hdr-pill">📌 2 Phần · 19 Điều</div>
+      <div class="hdr-pill">✅ Hiệu lực từ ngày ký</div>
+    </div>
+  </div>
+
+  <div class="subheader">
+    <span>📎 Căn cứ: Điều lệ Đảng · Hiến pháp nước CHXHCN Việt Nam · Quy chế làm việc của BCH Trung ương, Bộ Chính trị và Ban Bí thư khoá XIV</span>
+    <span><b>Đối tượng:</b> Toàn thể đảng viên Đảng Cộng sản Việt Nam</span>
+  </div>
+
+  <!-- BODY 4 COLUMNS -->
+  <div class="body">
+
+    <!-- CỘT 1: Mở đầu + Điều 1-5: Chính trị tư tưởng, phát ngôn, bảo mật -->
+    <div class="col">
+      <div class="sh"><span class="sh-icon">🎯</span><span class="sh-text">Mục đích ban hành</span><span class="sh-art">Lời nói đầu</span></div>
+      <div class="note">📌 Tăng cường kỷ cương, kỷ luật của Đảng; giữ gìn phẩm chất chính trị, đạo đức cách mạng, tính tiên phong, gương mẫu của đảng viên; nâng cao năng lực lãnh đạo và sức chiến đấu của tổ chức đảng.</div>
+
+      <div class="sh"><span class="sh-icon">👤</span><span class="sh-text">Đảng viên là ai — Trách nhiệm chung</span><span class="sh-art">Phần mở đầu</span></div>
+      <div class="rl">
+        <div class="ri"><span class="ri-icon">★</span><div class="ri-text">Đảng viên Đảng Cộng sản Việt Nam là chiến sĩ cách mạng trong đội tiên phong của giai cấp công nhân, Nhân dân lao động và dân tộc Việt Nam; phải gương mẫu chấp hành Cương lĩnh chính trị, Điều lệ Đảng, nghị quyết, chỉ thị, quy định, quyết định, quy chế, kết luận, hướng dẫn của Đảng (gọi chung là chủ trương, quy định của Đảng), Hiến pháp, pháp luật của Nhà nước, các quy định của Mặt trận Tổ quốc Việt Nam, các tổ chức chính trị - xã hội và các hội quần chúng do Đảng, Nhà nước giao nhiệm vụ mà mình là thành viên, hội viên và Quy định này.</div></div>
+        <div class="ri"><span class="ri-icon">✅</span><div class="ri-text">Quy định này <strong>không hạn chế</strong> tinh thần đổi mới sáng tạo, dám nghĩ, dám làm vì lợi ích chung, lợi ích quốc gia - dân tộc.</div></div>
+      </div>
+
+      <div class="sh dark"><span class="sh-icon">🗣️</span><span class="sh-text">I. Những điều đảng viên không được làm (1/4)</span><span class="sh-art">Điều 1–5</span></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 1</div><div class="dieu-text">
+        Nói, viết, làm trái hoặc không thực hiện chủ trương, quy định của Đảng, pháp luật của Nhà nước; làm những việc mà pháp luật không cho phép.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 2</div><div class="dieu-text">
+        Không chấp hành hoặc chấp hành không đúng, không đầy đủ các nguyên tắc tổ chức và hoạt động của Đảng; tự ứng cử, nhận đề cử và đề cử các chức danh của tổ chức nhà nước, Mặt trận Tổ quốc Việt Nam, các tổ chức chính trị - xã hội, các hội quần chúng do Đảng, Nhà nước giao nhiệm vụ, tổ chức tôn giáo, tổ chức nước ngoài khi chưa được tổ chức đảng có thẩm quyền cho phép.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 3</div><div class="dieu-text">
+        Phản bác, phủ định, xuyên tạc chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh, lý luận về đường lối đổi mới; không thực hiện trách nhiệm nêu gương; chủ nghĩa cá nhân, cơ hội, vụ lợi; "lợi ích nhóm", cục bộ, "tư duy nhiệm kỳ", đoàn kết xuôi chiều, dân chủ hình thức, thấy đúng không bảo vệ, thấy sai không đấu tranh; độc đoán, chuyên quyền, lạm quyền, quan liêu, xa rời quần chúng.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 4</div><div class="dieu-text">
+        Cung cấp, làm lộ, làm mất hoặc viết bài, đăng thông tin, tài liệu, dữ liệu bí mật của Đảng, Nhà nước hoặc những việc chưa được phép công bố theo quy định của Đảng, pháp luật của Nhà nước, quy định của cơ quan, đơn vị.
+        <span class="sub-item">Tàng trữ, tuyên truyền, phát tán hoặc xúi giục người khác tuyên truyền, phát tán thông tin, tài liệu, dữ liệu dưới mọi hình thức để truyền bá những thông tin, quan điểm trái với đường lối, chủ trương của Đảng, chính sách, pháp luật của Nhà nước.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 5</div><div class="dieu-text">
+        Viết, nói, đăng bài hoặc cung cấp thông tin, tài liệu, dữ liệu cho người khác viết, nói, đăng tải sai sự thật, không đăng tải ý kiến phản hồi, cải chính theo quy định.
+        <span class="sub-item">Trực tiếp hoặc cổ xuý cho tổ chức, cá nhân sáng tác, sản xuất, xuất bản, tàng trữ, phát hành, phát tán các sản phẩm văn hoá, tác phẩm văn học, nghệ thuật không lành mạnh, trái thuần phong mỹ tục Việt Nam, mang tính kích động gây ảnh hưởng xấu trong xã hội, xuyên tạc lịch sử, bôi nhọ lãnh tụ, lãnh đạo Đảng, Nhà nước, chống phá Đảng, Nhà nước và chế độ.</span>
+        <span class="sub-item">Phát tán bài viết, bài nói, bài phỏng vấn, hồi ký, phim, ảnh không đúng quy định. Sử dụng hạ tầng Internet, mạng xã hội, nền tảng số, trí tuệ nhân tạo để tạo lập, phát tán thông tin sai sự thật.</span></div></div>
+    </div>
+
+    <!-- CỘT 2: Điều 6-10: Khiếu nại tố cáo, đoàn kết, tổ chức hội, kê khai tài sản, ban hành văn bản -->
+    <div class="col">
+      <div class="sh dark"><span class="sh-icon">⚖️</span><span class="sh-text">I. Những điều đảng viên không được làm (2/4)</span><span class="sh-art">Điều 6–10</span></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 6</div><div class="dieu-text">
+        Tố cáo có nội dung mang tính bịa đặt; cùng người khác viết, ký tên trong đơn tố cáo; viết đơn tố cáo giấu tên, mạo tên. Gửi, phát tán đơn khiếu nại, tố cáo dưới mọi hình thức đến nơi không có thẩm quyền giải quyết; kích động, xúi giục, mua chuộc, cưỡng ép người khác khiếu nại, tố cáo.
+        <span class="sub-item">Mua chuộc, đe doạ, trù dập, trả thù người khiếu nại, tố cáo, phê bình, góp ý, đấu tranh chống tham nhũng, lãng phí, tiêu cực; không thực hiện các quy định của Đảng và pháp luật của Nhà nước về bảo vệ người tố cáo, người đấu tranh chống tham nhũng, lãng phí, tiêu cực, người thân của họ.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 7</div><div class="dieu-text">
+        Tổ chức, xúi giục, tham gia các hoạt động bè phái, cục bộ gây mất đoàn kết nội bộ. Lợi dụng việc phản ánh, góp ý kiến, chất vấn và trả lời chất vấn để đả kích, vu cáo, xúc phạm, nhận xét, đánh giá tuỳ tiện đối với tổ chức, cá nhân.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 8</div><div class="dieu-text">
+        Tổ chức, tham gia, tài trợ, giúp tổ chức, hội trái quy định của Đảng, pháp luật của Nhà nước; tham gia biểu tình, tụ tập đông người gây mất an ninh, trật tự, an toàn xã hội.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 9</div><div class="dieu-text">
+        Báo cáo, lập hồ sơ, kê khai lý lịch, kê khai tài sản, thu nhập và giải trình nguồn gốc của tài sản, thu nhập có biến động không trung thực. Sử dụng văn bằng, chứng chỉ, chứng nhận không hợp pháp.
+        <span class="sub-item">Chuyển tiền, tài sản ra nước ngoài, mở tài khoản và mua bán tài sản ở nước ngoài, nhập quốc tịch trái quy định.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 10</div><div class="dieu-text">
+        Lợi dụng việc chủ trì, tham mưu để ban hành văn bản có nội dung trái chủ trương, quy định của Đảng, pháp luật của Nhà nước.
+        <span class="sub-item">Thực hiện không đúng quy định trong các lĩnh vực thuộc chức năng, nhiệm vụ, quyền hạn được giao.</span>
+        <span class="sub-item">Thực hiện huy động, phân bổ, sử dụng nguồn lực thiếu minh bạch, không đúng với chủ trương, quy định của Đảng, pháp luật của Nhà nước.</span>
+        <span class="sub-item">Thiết kế tiêu chí, điều kiện mang tính riêng biệt nhằm tạo lợi thế cho một hoặc một số tổ chức, doanh nghiệp, cá nhân tiếp cận nguồn lực gây ra sự cạnh tranh bất bình đẳng.</span></div></div>
+
+      <div class="note">📌 <strong>Ghi chú xuyên suốt:</strong> Các Điều 6–10 tập trung vào nhóm hành vi xâm phạm nguyên tắc dân chủ nội bộ (khiếu nại, tố cáo sai sự thật, gây mất đoàn kết), tính minh bạch (kê khai tài sản, tài sản ở nước ngoài) và lạm dụng thẩm quyền ban hành văn bản, phân bổ nguồn lực.</div>
+    </div>
+
+    <!-- CỘT 3: Điều 11-15: Đạo đức công vụ, chạy chức chạy quyền, tham nhũng, quà biếu, lãng phí -->
+    <div class="col">
+      <div class="sh dark"><span class="sh-icon">💼</span><span class="sh-text">I. Những điều đảng viên không được làm (3/4)</span><span class="sh-art">Điều 11–15</span></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 11</div><div class="dieu-text">
+        Vi phạm đạo đức công vụ, đạo đức nghề nghiệp; vi phạm quy tắc ứng xử của người có chức vụ, quyền hạn trong cơ quan, tổ chức, đơn vị; bao che, báo cáo sai sự thật khi thực hiện nhiệm vụ; thiếu trách nhiệm để cơ quan, đơn vị, địa phương, cá nhân do mình trực tiếp quản lý xảy ra tình trạng mất đoàn kết, tham nhũng, lãng phí, tiêu cực và các vi phạm khác. Nhũng nhiễu, gây khó khăn trong giải quyết thủ tục hành chính. Né tránh, đùn đẩy, sợ trách nhiệm, nói không đi đôi với làm, không làm, làm việc cầm chừng, chậm trễ trong tham mưu, đề xuất và thực hiện nhiệm vụ được giao.
+        <span class="sub-item">Biết mà không báo cáo, không xử lý hoặc không chỉ đạo xử lý các hành vi tham nhũng, lãng phí, tiêu cực. Can thiệp, tác động hoặc để người thân thích, người khác lợi dụng chức vụ, quyền hạn, ảnh hưởng của mình để trục lợi, tham nhũng, lãng phí, tiêu cực, vi phạm pháp luật. Lợi dụng cơ chế, chính sách thí điểm, đặc thù; chủ trương khuyến khích và bảo vệ cán bộ năng động, sáng tạo, dám nghĩ, dám làm, dám chịu trách nhiệm vì lợi ích chung để thực hiện hoặc bao che hành vi vụ lợi, tham nhũng, lãng phí, tiêu cực, vi phạm quy định của Đảng và pháp luật của Nhà nước. Vi phạm pháp luật nước sở tại và pháp luật Việt Nam khi ra nước ngoài.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 12</div><div class="dieu-text">
+        Có hành vi chạy chức, chạy quyền, bao che, tiếp tay, can thiệp, tác động dưới mọi hình thức đến tổ chức, cá nhân để bản thân hoặc người khác được tiếp nhận, tuyển dụng, xếp ngạch, đánh giá, quy hoạch, chỉ định, điều động, biệt phái, bố trí công việc khác, luân chuyển, bổ nhiệm, bổ nhiệm lại, đề cử, ứng cử, tái cử, khen thưởng, phong, thăng quân hàm, phong tặng danh hiệu, đi nước ngoài, quan hệ, làm việc với cá nhân, tổ chức nước ngoài, thực hiện trọng dụng nhân tài, hưởng chế độ, chính sách cán bộ trái quy định.
+        <span class="sub-item">Lợi dụng việc sắp xếp tổ chức bộ máy để bố trí người không đủ năng lực, uy tín vào vị trí có quyền phân bổ nguồn lực.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 13</div><div class="dieu-text">
+        Tham ô, đưa, nhận, môi giới hối lộ hoặc lợi dụng vị trí công tác để môi giới, hối lộ dưới mọi hình thức; tổ chức, tham gia hoặc tạo điều kiện thực hiện hoạt động trốn thuế, lừa đảo, rửa tiền, đi vay, cho vay trái quy định của pháp luật.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 14</div><div class="dieu-text">
+        Tặng, nhận quà dưới mọi hình thức để tác động đến tổ chức, người có trách nhiệm dẫn đến việc quyết định sai, có lợi ích riêng cho bản thân hoặc cá nhân, tổ chức, cơ quan, doanh nghiệp.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 15</div><div class="dieu-text">
+        Không thực hành tiết kiệm; để xảy ra thất thoát, lãng phí trong việc quản lý, khai thác, sử dụng các nguồn lực; đầu tư, mua sắm, quản lý, sử dụng tài chính, tài sản công trái quy định. Tẩu tán tài sản, hợp thức hoá sai phạm.</div></div>
+
+      <div class="note-r">⚠️ Nhóm Điều 11–15 là các hành vi liên quan trực tiếp đến phòng, chống tham nhũng, tiêu cực: từ thiếu trách nhiệm/né tránh, chạy chức chạy quyền, tham ô hối lộ, quà biếu tác động quyết định, đến lãng phí/thất thoát tài sản công.</div>
+    </div>
+
+    <!-- CỘT 4: Điều 16-19 + Tổ chức thực hiện + hiệu lực + ký ban hành -->
+    <div class="col">
+      <div class="sh dark"><span class="sh-icon">🚫</span><span class="sh-text">I. Những điều đảng viên không được làm (4/4)</span><span class="sh-art">Điều 16–19</span></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 16</div><div class="dieu-text">
+        Can thiệp, tác động để bản thân, người thân thích, người khác đi du lịch, học tập, chữa bệnh bằng nguồn tài trợ của các tổ chức, cá nhân có liên quan đến ngành, lĩnh vực, địa phương, địa bàn được giao theo dõi, quản lý.</div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 17</div><div class="dieu-text">
+        Cản trở, can thiệp, tác động, áp đặt vào hoạt động kiểm tra, giám sát, thanh tra, kiểm toán, điều tra, truy tố, xét xử, thi hành án, xét đặc xá, giải quyết khiếu nại, tố cáo, thi hành kỷ luật để làm sai lệch, bao che, tiếp tay cho các hành vi vi phạm quy định của Đảng, pháp luật của Nhà nước.
+        <span class="sub-item">Tác động, ép buộc, mua chuộc tổ chức, cá nhân để giảm trách nhiệm, mức xử lý cho bản thân, người khác. Không chấp hành kết luận, quyết định của cơ quan có thẩm quyền.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 18</div><div class="dieu-text">
+        Tổ chức, tham gia đánh bạc dưới mọi hình thức; sử dụng các chất ma tuý, sử dụng rượu, bia không đúng quy định hoặc đến mức có những hành vi trái đạo đức xã hội, vi phạm pháp luật và các tệ nạn xã hội khác.
+        <span class="sub-item">Tổ chức việc cưới, việc tang và các sự kiện khác của cá nhân, gia đình không đúng quy định, xa hoa, lãng phí hoặc nhằm mục đích vụ lợi. Thờ ơ, vô cảm với các hành vi sai trái trong xã hội; có hành vi bạo lực trong gia đình; vi phạm quy định về hôn nhân và gia đình, về kết hôn với người nước ngoài.</span></div></div>
+
+      <div class="dieu-card"><div class="dieu-num">Điều 19</div><div class="dieu-text">
+        Mê tín, hoạt động mê tín; ủng hộ hoặc tham gia các tôn giáo bất hợp pháp hoặc lợi dụng các hoạt động tôn giáo, tín ngưỡng, cơ chế, chính sách dân tộc để trục lợi, thực hiện hành vi trái đạo đức xã hội, vi phạm pháp luật.</div></div>
+
+      <div class="sh"><span class="sh-icon">🏛️</span><span class="sh-text">II. Tổ chức thực hiện</span><span class="sh-art">4 điểm</span></div>
+      <div class="tr-list">
+        <div class="tr-item"><span class="tr-icon">1️⃣</span><span>Giao <strong>Ủy ban Kiểm tra Trung ương</strong> hướng dẫn thực hiện Quy định này và giúp Ban Chấp hành Trung ương, Bộ Chính trị, Ban Bí thư kiểm tra, giám sát việc thực hiện. Trong quá trình thực hiện có vấn đề cần bổ sung, sửa đổi thì báo cáo Ban Chấp hành Trung ương Đảng xem xét, quyết định.</span></div>
+        <div class="tr-item"><span class="tr-icon">2️⃣</span><span>Các cấp ủy đảng, người đứng đầu cơ quan, đơn vị có trách nhiệm lãnh đạo, chỉ đạo, tổ chức thực hiện Quy định và <strong>định kỳ hằng năm</strong> báo cáo với cấp ủy cấp trên tình hình thực hiện Quy định qua ủy ban kiểm tra của cấp ủy cấp trên.</span></div>
+        <div class="tr-item"><span class="tr-icon">3️⃣</span><span>Đảng viên vi phạm Quy định này phải bị <strong>xử lý nghiêm minh, chính xác, kịp thời</strong> theo quy định của Đảng và pháp luật của Nhà nước.</span></div>
+        <div class="tr-item"><span class="tr-icon">4️⃣</span><span>Quy định này <strong>thay thế Quy định số 37-QĐ/TW</strong>, ngày 25/10/2021 của Ban Chấp hành Trung ương Đảng khoá XIII về những điều đảng viên không được làm, <strong>có hiệu lực từ ngày ký</strong> và phổ biến đến chi bộ để thực hiện.</span></div>
+      </div>
+
+      <div class="sh"><span class="sh-icon">📮</span><span class="sh-text">Nơi nhận & Ban hành</span><span class="sh-art">26/7/2026</span></div>
+      <div class="rl">
+        <div class="ri"><span class="ri-icon">📍</span><div class="ri-text">Các tỉnh ủy, thành ủy; các ban đảng, đảng ủy trực thuộc Trung ương; các đảng ủy đơn vị sự nghiệp Trung ương; các đồng chí Ủy viên Ban Chấp hành Trung ương Đảng; lưu Văn phòng Trung ương Đảng.</div></div>
+      </div>
+      <div class="signature-block">
+        <div class="role">T/M BAN CHẤP HÀNH TRUNG ƯƠNG<br>TỔNG BÍ THƯ</div>
+        <div class="name">Tô Lâm</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span><strong>Quy định 207-QĐ/TW</strong> — Về những điều đảng viên không được làm · Ban Chấp hành Trung ương, 26/7/2026</span>
+    <span>Infographic phổ biến nội bộ — không thay thế văn bản gốc</span>
+  </div>
+</div>
+
+<!-- ZOOM MODAL -->
+<div id="zx-backdrop"></div>
+<div id="zx-modal">
+  <div id="zx-titlebar"><span id="zx-title"></span><button id="zx-close">✕</button></div>
+  <div id="zx-scroll"><div id="zx-inner"></div></div>
+  <div id="zx-zoombar">
+    <button class="zxb" id="zx-minus">－ Thu nhỏ</button>
+    <span id="zx-scale">100%</span>
+    <button class="zxb" id="zx-plus">＋ Phóng to</button>
+    <button class="zxb" id="zx-reset">⟳ Reset</button>
+  </div>
+</div>
+<div id="zx-hint">🔍 Click vào từng Điều / khối nội dung để phóng to</div>
+
+<script>
+(function(){
+  var backdrop=document.getElementById('zx-backdrop'),modal=document.getElementById('zx-modal'),
+      titleEl=document.getElementById('zx-title'),inner=document.getElementById('zx-inner'),
+      closeBtn=document.getElementById('zx-close'),hint=document.getElementById('zx-hint'),
+      scaleEl=document.getElementById('zx-scale'),scale=1,touchMoved=false;
+
+  document.querySelectorAll('.col > *').forEach(function(el){
+    if(el.classList.contains('sh')) return;
+    el.classList.add('zoomable');
+  });
+
+  function titleFor(el){
+    var prev=el.previousElementSibling;
+    while(prev){
+      if(prev.classList.contains('sh')){ var t=prev.querySelector('.sh-text'); if(t) return t.textContent.trim(); }
+      if(prev.classList.contains('dieu-num')) return prev.textContent.trim();
+      prev=prev.previousElementSibling;
+    }
+    var dn=el.querySelector('.dieu-num'); if(dn) return dn.textContent.trim();
+    return '';
+  }
+
+  function openModal(el){
+    titleEl.textContent=titleFor(el)||'Chi tiết nội dung';
+    inner.innerHTML='';
+    var clone=el.cloneNode(true);
+    clone.classList.remove('zoomable');
+    clone.querySelectorAll('.zoomable').forEach(function(c){ c.classList.remove('zoomable'); });
+    inner.appendChild(clone);
+    scale=1;
+    backdrop.style.display='block'; modal.style.display='flex'; document.body.style.overflow='hidden';
+    requestAnimationFrame(function(){
+      if(window.innerWidth>768){ modal.style.width=Math.min(inner.scrollWidth+56,window.innerWidth*0.96)+'px'; }
+      else { modal.style.width=''; }
+      applyScale();
+    });
+  }
+
+  function closeModal(){ backdrop.style.display='none'; modal.style.display='none'; document.body.style.overflow=''; }
+
+  function applyScale(){
+    scaleEl.textContent=Math.round(scale*100)+'%';
+    inner.style.transform='scale('+scale+')'; inner.style.transformOrigin='top left';
+    if(inner.firstChild){ inner.style.width=(inner.firstChild.scrollWidth*scale)+'px'; inner.style.height=(inner.firstChild.scrollHeight*scale)+'px'; }
+  }
+
+  document.getElementById('zx-plus').addEventListener('click',function(e){ e.stopPropagation(); scale=Math.min(4,+(scale+0.25).toFixed(2)); applyScale(); });
+  document.getElementById('zx-minus').addEventListener('click',function(e){ e.stopPropagation(); scale=Math.max(0.4,+(scale-0.25).toFixed(2)); applyScale(); });
+  document.getElementById('zx-reset').addEventListener('click',function(e){ e.stopPropagation(); scale=1; applyScale(); });
+
+  function findZoomable(t){ while(t&&t!==document.body){ if(t.classList&&t.classList.contains('zoomable')) return t; t=t.parentElement; } return null; }
+
+  document.addEventListener('click',function(e){
+    if(modal.style.display==='flex'){ if(!modal.contains(e.target)) closeModal(); return; }
+    var el=findZoomable(e.target); if(el){ e.preventDefault(); e.stopPropagation(); openModal(el); }
+  });
+
+  document.addEventListener('touchstart',function(){ touchMoved=false; },{passive:true});
+  document.addEventListener('touchmove',function(){ touchMoved=true; },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(touchMoved) return;
+    if(modal.style.display==='flex'){ if(!modal.contains(e.target)) closeModal(); return; }
+    var el=findZoomable(e.target); if(el){ e.preventDefault(); openModal(el); }
+  },{passive:false});
+
+  closeBtn.addEventListener('click',function(e){ e.stopPropagation(); closeModal(); });
+  closeBtn.addEventListener('touchend',function(e){ e.stopPropagation(); closeModal(); },{passive:true});
+  backdrop.addEventListener('click',closeModal);
+  backdrop.addEventListener('touchend',function(e){ if(!touchMoved) closeModal(); },{passive:true});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+
+  hint.classList.remove('hidden');
+  setTimeout(function(){ hint.classList.add('hidden'); },5000);
+})();
+</script>
+</body>
+</html>
